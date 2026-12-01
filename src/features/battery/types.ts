@@ -39,6 +39,7 @@ export type Rental = {
   battery_id: string;
   rental_station_id: string;
   rental_time: string;
+  return_station_id: string | null;
   return_time: string | null;
   penalty_type: string | null;
   compensation_multiplier: number;

@@ -15,10 +15,15 @@ import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as AuthenticatedApplicationRouteImport } from './routes/_authenticated/application'
 import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
 import { Route as AuthenticatedChangePasswordRouteImport } from './routes/_authenticated/change-password'
+import { Route as AuthenticatedCompensationRouteImport } from './routes/_authenticated/compensation'
+import { Route as AuthenticatedDisposalRouteImport } from './routes/_authenticated/disposal'
 import { Route as AuthenticatedInventoryRouteImport } from './routes/_authenticated/inventory'
+import { Route as AuthenticatedMaintenanceRouteImport } from './routes/_authenticated/maintenance'
 import { Route as AuthenticatedRegisterBatteryRouteImport } from './routes/_authenticated/register-battery'
 import { Route as AuthenticatedRelocateBatteryRouteImport } from './routes/_authenticated/relocate-battery'
 import { Route as AuthenticatedRentRouteImport } from './routes/_authenticated/rent'
+import { Route as AuthenticatedRentalStatusRouteImport } from './routes/_authenticated/rental-status'
+import { Route as AuthenticatedReportLostRouteImport } from './routes/_authenticated/report-lost'
 import { Route as AuthenticatedReturnRouteImport } from './routes/_authenticated/return'
 import { Route as AuthenticatedStationsRouteImport } from './routes/_authenticated/stations'
 import { Route as ApiPublicCertificateRouteImport } from './routes/api/public/certificate'
@@ -54,11 +59,28 @@ const AuthenticatedChangePasswordRoute =
     path: '/change-password',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedCompensationRoute =
+  AuthenticatedCompensationRouteImport.update({
+    id: '/compensation',
+    path: '/compensation',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDisposalRoute = AuthenticatedDisposalRouteImport.update({
+  id: '/disposal',
+  path: '/disposal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedInventoryRoute = AuthenticatedInventoryRouteImport.update({
   id: '/inventory',
   path: '/inventory',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMaintenanceRoute =
+  AuthenticatedMaintenanceRouteImport.update({
+    id: '/maintenance',
+    path: '/maintenance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedRegisterBatteryRoute =
   AuthenticatedRegisterBatteryRouteImport.update({
     id: '/register-battery',
@@ -74,6 +96,17 @@ const AuthenticatedRelocateBatteryRoute =
 const AuthenticatedRentRoute = AuthenticatedRentRouteImport.update({
   id: '/rent',
   path: '/rent',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRentalStatusRoute =
+  AuthenticatedRentalStatusRouteImport.update({
+    id: '/rental-status',
+    path: '/rental-status',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportLostRoute = AuthenticatedReportLostRouteImport.update({
+  id: '/report-lost',
+  path: '/report-lost',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedReturnRoute = AuthenticatedReturnRouteImport.update({
@@ -98,10 +131,15 @@ export interface FileRoutesByFullPath {
   '/application': typeof AuthenticatedApplicationRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/change-password': typeof AuthenticatedChangePasswordRoute
+  '/compensation': typeof AuthenticatedCompensationRoute
+  '/disposal': typeof AuthenticatedDisposalRoute
   '/inventory': typeof AuthenticatedInventoryRoute
+  '/maintenance': typeof AuthenticatedMaintenanceRoute
   '/register-battery': typeof AuthenticatedRegisterBatteryRoute
   '/relocate-battery': typeof AuthenticatedRelocateBatteryRoute
   '/rent': typeof AuthenticatedRentRoute
+  '/rental-status': typeof AuthenticatedRentalStatusRoute
+  '/report-lost': typeof AuthenticatedReportLostRoute
   '/return': typeof AuthenticatedReturnRoute
   '/stations': typeof AuthenticatedStationsRoute
   '/api/public/certificate': typeof ApiPublicCertificateRoute
@@ -112,10 +150,15 @@ export interface FileRoutesByTo {
   '/application': typeof AuthenticatedApplicationRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/change-password': typeof AuthenticatedChangePasswordRoute
+  '/compensation': typeof AuthenticatedCompensationRoute
+  '/disposal': typeof AuthenticatedDisposalRoute
   '/inventory': typeof AuthenticatedInventoryRoute
+  '/maintenance': typeof AuthenticatedMaintenanceRoute
   '/register-battery': typeof AuthenticatedRegisterBatteryRoute
   '/relocate-battery': typeof AuthenticatedRelocateBatteryRoute
   '/rent': typeof AuthenticatedRentRoute
+  '/rental-status': typeof AuthenticatedRentalStatusRoute
+  '/report-lost': typeof AuthenticatedReportLostRoute
   '/return': typeof AuthenticatedReturnRoute
   '/stations': typeof AuthenticatedStationsRoute
   '/api/public/certificate': typeof ApiPublicCertificateRoute
@@ -128,10 +171,15 @@ export interface FileRoutesById {
   '/_authenticated/application': typeof AuthenticatedApplicationRoute
   '/_authenticated/approvals': typeof AuthenticatedApprovalsRoute
   '/_authenticated/change-password': typeof AuthenticatedChangePasswordRoute
+  '/_authenticated/compensation': typeof AuthenticatedCompensationRoute
+  '/_authenticated/disposal': typeof AuthenticatedDisposalRoute
   '/_authenticated/inventory': typeof AuthenticatedInventoryRoute
+  '/_authenticated/maintenance': typeof AuthenticatedMaintenanceRoute
   '/_authenticated/register-battery': typeof AuthenticatedRegisterBatteryRoute
   '/_authenticated/relocate-battery': typeof AuthenticatedRelocateBatteryRoute
   '/_authenticated/rent': typeof AuthenticatedRentRoute
+  '/_authenticated/rental-status': typeof AuthenticatedRentalStatusRoute
+  '/_authenticated/report-lost': typeof AuthenticatedReportLostRoute
   '/_authenticated/return': typeof AuthenticatedReturnRoute
   '/_authenticated/stations': typeof AuthenticatedStationsRoute
   '/api/public/certificate': typeof ApiPublicCertificateRoute
@@ -144,10 +192,15 @@ export interface FileRouteTypes {
     | '/application'
     | '/approvals'
     | '/change-password'
+    | '/compensation'
+    | '/disposal'
     | '/inventory'
+    | '/maintenance'
     | '/register-battery'
     | '/relocate-battery'
     | '/rent'
+    | '/rental-status'
+    | '/report-lost'
     | '/return'
     | '/stations'
     | '/api/public/certificate'
@@ -158,10 +211,15 @@ export interface FileRouteTypes {
     | '/application'
     | '/approvals'
     | '/change-password'
+    | '/compensation'
+    | '/disposal'
     | '/inventory'
+    | '/maintenance'
     | '/register-battery'
     | '/relocate-battery'
     | '/rent'
+    | '/rental-status'
+    | '/report-lost'
     | '/return'
     | '/stations'
     | '/api/public/certificate'
@@ -173,10 +231,15 @@ export interface FileRouteTypes {
     | '/_authenticated/application'
     | '/_authenticated/approvals'
     | '/_authenticated/change-password'
+    | '/_authenticated/compensation'
+    | '/_authenticated/disposal'
     | '/_authenticated/inventory'
+    | '/_authenticated/maintenance'
     | '/_authenticated/register-battery'
     | '/_authenticated/relocate-battery'
     | '/_authenticated/rent'
+    | '/_authenticated/rental-status'
+    | '/_authenticated/report-lost'
     | '/_authenticated/return'
     | '/_authenticated/stations'
     | '/api/public/certificate'
@@ -233,11 +296,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedChangePasswordRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/compensation': {
+      id: '/_authenticated/compensation'
+      path: '/compensation'
+      fullPath: '/compensation'
+      preLoaderRoute: typeof AuthenticatedCompensationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/disposal': {
+      id: '/_authenticated/disposal'
+      path: '/disposal'
+      fullPath: '/disposal'
+      preLoaderRoute: typeof AuthenticatedDisposalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/inventory': {
       id: '/_authenticated/inventory'
       path: '/inventory'
       fullPath: '/inventory'
       preLoaderRoute: typeof AuthenticatedInventoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/maintenance': {
+      id: '/_authenticated/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof AuthenticatedMaintenanceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/register-battery': {
@@ -259,6 +343,20 @@ declare module '@tanstack/react-router' {
       path: '/rent'
       fullPath: '/rent'
       preLoaderRoute: typeof AuthenticatedRentRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rental-status': {
+      id: '/_authenticated/rental-status'
+      path: '/rental-status'
+      fullPath: '/rental-status'
+      preLoaderRoute: typeof AuthenticatedRentalStatusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/report-lost': {
+      id: '/_authenticated/report-lost'
+      path: '/report-lost'
+      fullPath: '/report-lost'
+      preLoaderRoute: typeof AuthenticatedReportLostRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/return': {
@@ -289,10 +387,15 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedApplicationRoute: typeof AuthenticatedApplicationRoute
   AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRoute
   AuthenticatedChangePasswordRoute: typeof AuthenticatedChangePasswordRoute
+  AuthenticatedCompensationRoute: typeof AuthenticatedCompensationRoute
+  AuthenticatedDisposalRoute: typeof AuthenticatedDisposalRoute
   AuthenticatedInventoryRoute: typeof AuthenticatedInventoryRoute
+  AuthenticatedMaintenanceRoute: typeof AuthenticatedMaintenanceRoute
   AuthenticatedRegisterBatteryRoute: typeof AuthenticatedRegisterBatteryRoute
   AuthenticatedRelocateBatteryRoute: typeof AuthenticatedRelocateBatteryRoute
   AuthenticatedRentRoute: typeof AuthenticatedRentRoute
+  AuthenticatedRentalStatusRoute: typeof AuthenticatedRentalStatusRoute
+  AuthenticatedReportLostRoute: typeof AuthenticatedReportLostRoute
   AuthenticatedReturnRoute: typeof AuthenticatedReturnRoute
   AuthenticatedStationsRoute: typeof AuthenticatedStationsRoute
 }
@@ -301,10 +404,15 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedApplicationRoute: AuthenticatedApplicationRoute,
   AuthenticatedApprovalsRoute: AuthenticatedApprovalsRoute,
   AuthenticatedChangePasswordRoute: AuthenticatedChangePasswordRoute,
+  AuthenticatedCompensationRoute: AuthenticatedCompensationRoute,
+  AuthenticatedDisposalRoute: AuthenticatedDisposalRoute,
   AuthenticatedInventoryRoute: AuthenticatedInventoryRoute,
+  AuthenticatedMaintenanceRoute: AuthenticatedMaintenanceRoute,
   AuthenticatedRegisterBatteryRoute: AuthenticatedRegisterBatteryRoute,
   AuthenticatedRelocateBatteryRoute: AuthenticatedRelocateBatteryRoute,
   AuthenticatedRentRoute: AuthenticatedRentRoute,
+  AuthenticatedRentalStatusRoute: AuthenticatedRentalStatusRoute,
+  AuthenticatedReportLostRoute: AuthenticatedReportLostRoute,
   AuthenticatedReturnRoute: AuthenticatedReturnRoute,
   AuthenticatedStationsRoute: AuthenticatedStationsRoute,
 }

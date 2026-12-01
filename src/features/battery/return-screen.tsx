@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Check, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -87,6 +88,12 @@ export function Return() {
               Return
               <ArrowRight />
             </Button>
+          </div>
+          <div className="lost-link">
+            <Button asChild variant="outline" size="sm">
+              <Link to="/report-lost">Report Lost</Link>
+            </Button>
+            <span>Station selection is not required when reporting a lost battery.</span>
           </div>
         </div>
       ) : (

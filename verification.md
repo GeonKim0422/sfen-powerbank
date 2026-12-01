@@ -42,12 +42,18 @@ No implementation or acceptance checks have passed yet. Phase B deferred until P
 - NOT RUN — Full-slot, concurrent return, ineligible-user return boundary tests (Phase B).
 - Built: S-04 and atomic R1–R5. Not built: R6–R8, Pieces 5–6. Outside piece: none.
 
+## Pieces 5–6 — Phase A (local, after Reset to Seed)
+- PASS — Migrations applied; build OK after fixing a record-cast error in Time refresh.
+- PASS — S-06 shows PB-0013 (Fault during charging); PB-0016 not in collection list.
+- PASS — S-13 lists PB-0016 (repair failure) and PB-0009 (long-term non-return); S-14 shows 90,000 KRW.
+- PASS — S-15 lists PB-0011 as Overdue; PB-0009 absent.
+- PASS — 23102034 rented PB-0015, Report Lost notice shown on S-04, confirmation Modal "no restriction", 30,000 KRW result.
+- PASS — Dispose of lost PB-0015 removed row; S-06 Disposed count 2 → 3. Process Repair on PB-0013 removed it from list.
+- NOT RUN — AC-5.1–5.6, AC-6.2, 6.6, 6.8 with Manual setup settings; concurrency (Phase B).
+
 ## Automated validation (local, not Phase B acceptance)
 - PASS — 8 automated tests: routing plus 7 validation tests covering KST year range, ID/password, certificate size/type, charging minute arithmetic, probability boundaries, session time helper and rental-day arithmetic.
 - These are unit/helper checks only; they do not prove server expiry or unimplemented charging/penalty behavior.
 
-## Final status at execution interruption
-Build: INCOMPLETE. Last completed piece: 4. Platform time warning required wrap-up; Pieces 5–6 and Phase B remain.
-No acceptance check is marked PASS from Phase A smoke evidence. All AC and N checks remain NOT RUN as full Phase B checks. Local smoke/unit checks above are separate. Published and editor-sandbox verification: NOT RUN.
-
-- PASS — Local login display at 1280×1800 and 390×844: no horizontal overflow or browser errors.
+## Final status
+Build: all six pieces implemented. Phase B acceptance: NOT RUN. Published and editor-sandbox verification: NOT RUN.

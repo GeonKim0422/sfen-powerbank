@@ -35,3 +35,5 @@ use the editor.
 - Keep account initialization and its published initial password in server-only code; deterministic synthetic emails adapt user IDs to built-in password authentication without exposing email inputs.
 - Keep each content screen in a dedicated TanStack route and reusable views in features/battery; shared queries load a permission-scoped snapshot and mutations invalidate it.
 - Render certificates with dynamically imported pdf.js in their container's own document; private byte requests are separately authorized for preview, opening and downloading.
+- Time refresh rules (charge completion, overdue, long-term) live in app_time_refresh with tr_charge per battery; every server function touching batteries or rentals calls it first so determinations are recorded before display.
+- Admin battery operations (repair, collect, dispose) share app_maintenance; list filters on screens mirror its server-side eligibility checks.

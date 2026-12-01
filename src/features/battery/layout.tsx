@@ -1,4 +1,11 @@
-import { Link, Outlet, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
+import {
+  Link,
+  Outlet,
+  type LinkProps,
+  useLocation,
+  useNavigate,
+  useRouter,
+} from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   BatteryCharging,
@@ -12,6 +19,10 @@ import {
   ShieldCheck,
   FileCheck,
   Undo2,
+  Wrench,
+  Trash2,
+  ListChecks,
+  Coins,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -39,23 +50,28 @@ export function Workspace() {
   const inventory = { to: "/inventory" as const, label: "View Inventory", icon: LayoutGrid };
   const application = { to: "/application" as const, label: "View Application", icon: FileCheck };
   const password = { to: "/change-password" as const, label: "Change Password", icon: KeyRound };
-  const nav = admin
+  type Entry =
+    | { to: NonNullable<LinkProps["to"]>; label: string; icon: typeof LayoutGrid }
+    | { group: string };
+  const nav: Entry[] = admin
     ? [
         inventory,
-        { to: "/register-battery" as const, label: "Register Battery", icon: PackagePlus },
-        { to: "/stations" as const, label: "Manage Stations", icon: MapPin },
-        { to: "/approvals" as const, label: "Approve Sign-Up", icon: FileCheck },
-        { to: "/relocate-battery" as const, label: "Relocate Battery", icon: ArrowLeftRight },
+        { to: "/register-battery", label: "Register Battery", icon: PackagePlus },
+        { to: "/stations", label: "Manage Stations", icon: MapPin },
+        { to: "/approvals", label: "Approve Sign-Up", icon: FileCheck },
+        { group: "Battery Operations" },
+        { to: "/maintenance", label: "Battery Maintenance", icon: Wrench },
+        { to: "/disposal", label: "Dispose Battery", icon: Trash2 },
+        { to: "/relocate-battery", label: "Relocate Battery", icon: ArrowLeftRight },
+        { group: "Rental & Compensation" },
+        { to: "/rental-status", label: "View Rental Status", icon: ListChecks },
+        { to: "/compensation", label: "Confirm Compensation", icon: Coins },
         password,
       ]
     : applicant
       ? [application]
-      : [
-          inventory,
-          { to: "/return" as const, label: "Return Battery", icon: Undo2 },
-          application,
-          password,
-        ];
+      : [inventory, { to: "/return", label: "Return Battery", icon: Undo2 }, application, password];
+  const links = nav.filter((n): n is Extract<Entry, { to: string }> => "to" in n);
   return (
     <div className="workspace">
       <aside className="sidebar">
@@ -67,20 +83,26 @@ export function Workspace() {
           {admin ? "Administrator" : "Student"}
         </div>
         <nav>
-          {nav.map((n) => (
-            <Button
-              key={n.to}
-              asChild
-              variant={loc.pathname === n.to ? "secondary" : "ghost"}
-              className="nav-item"
-            >
-              <Link to={n.to}>
-                <n.icon />
-                <span>{n.label}</span>
-                {loc.pathname === n.to && <ChevronRight className="nav-chevron" />}
-              </Link>
-            </Button>
-          ))}
+          {nav.map((n) =>
+            "group" in n ? (
+              <span key={n.group} className="nav-group">
+                {n.group}
+              </span>
+            ) : (
+              <Button
+                key={n.to}
+                asChild
+                variant={loc.pathname === n.to ? "secondary" : "ghost"}
+                className="nav-item"
+              >
+                <Link to={n.to}>
+                  <n.icon />
+                  <span>{n.label}</span>
+                  {loc.pathname === n.to && <ChevronRight className="nav-chevron" />}
+                </Link>
+              </Button>
+            ),
+          )}
           <Button
             variant="ghost"
             className="nav-item mobile-logout"
@@ -125,7 +147,7 @@ export function Workspace() {
         <header className="topbar">
           <span>
             Campus battery program <ChevronRight size={13} />
-            <strong>{nav.find((n) => n.to === loc.pathname)?.label ?? "Overview"}</strong>
+            <strong>{links.find((n) => n.to === loc.pathname)?.label ?? "Overview"}</strong>
           </span>
           <span className="topbar-tag">
             <i />

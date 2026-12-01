@@ -355,10 +355,13 @@ export type Database = {
         Returns: Json
       }
       app_certificate: { Args: { uid: string }; Returns: string }
+      app_confirm_compensation: { Args: { rid: string }; Returns: Json }
       app_eligibility_refresh: { Args: never; Returns: undefined }
       app_foundation: { Args: { action: string; p?: Json }; Returns: Json }
       app_lock: { Args: { reset?: boolean }; Returns: undefined }
+      app_maintenance: { Args: { action: string; bid: string }; Returns: Json }
       app_rent: { Args: { bid: string; sid: string }; Returns: Json }
+      app_report_lost: { Args: never; Returns: Json }
       app_reset: { Args: never; Returns: Json }
       app_return: { Args: { sid: string }; Returns: Json }
       app_screen: { Args: { screen: string }; Returns: undefined }
@@ -375,6 +378,7 @@ export type Database = {
         Returns: number
       }
       seed_data: { Args: { t: string }; Returns: undefined }
+      tr_charge: { Args: { bid: string; upto: string }; Returns: undefined }
       transition: {
         Args: {
           actor: string

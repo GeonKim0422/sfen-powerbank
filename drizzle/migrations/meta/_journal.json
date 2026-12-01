@@ -36,6 +36,20 @@
       "when": 1796105094613,
       "tag": "0004_battery_return",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796106136157,
+      "tag": "0005_charging_repair_overdue_loss",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796106282544,
+      "tag": "0006_fix_time_refresh_rental_record",
+      "breakpoints": true
     }
   ]
 }
