@@ -10,33 +10,183 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as AuthenticatedApplicationRouteImport } from './routes/_authenticated/application'
+import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
+import { Route as AuthenticatedChangePasswordRouteImport } from './routes/_authenticated/change-password'
+import { Route as AuthenticatedInventoryRouteImport } from './routes/_authenticated/inventory'
+import { Route as AuthenticatedRegisterBatteryRouteImport } from './routes/_authenticated/register-battery'
+import { Route as AuthenticatedRelocateBatteryRouteImport } from './routes/_authenticated/relocate-battery'
+import { Route as AuthenticatedRentRouteImport } from './routes/_authenticated/rent'
+import { Route as AuthenticatedReturnRouteImport } from './routes/_authenticated/return'
+import { Route as AuthenticatedStationsRouteImport } from './routes/_authenticated/stations'
+import { Route as ApiPublicCertificateRouteImport } from './routes/api/public/certificate'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedApplicationRoute =
+  AuthenticatedApplicationRouteImport.update({
+    id: '/application',
+    path: '/application',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedApprovalsRoute = AuthenticatedApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedChangePasswordRoute =
+  AuthenticatedChangePasswordRouteImport.update({
+    id: '/change-password',
+    path: '/change-password',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInventoryRoute = AuthenticatedInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRegisterBatteryRoute =
+  AuthenticatedRegisterBatteryRouteImport.update({
+    id: '/register-battery',
+    path: '/register-battery',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelocateBatteryRoute =
+  AuthenticatedRelocateBatteryRouteImport.update({
+    id: '/relocate-battery',
+    path: '/relocate-battery',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRentRoute = AuthenticatedRentRouteImport.update({
+  id: '/rent',
+  path: '/rent',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedReturnRoute = AuthenticatedReturnRouteImport.update({
+  id: '/return',
+  path: '/return',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedStationsRoute = AuthenticatedStationsRouteImport.update({
+  id: '/stations',
+  path: '/stations',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiPublicCertificateRoute = ApiPublicCertificateRouteImport.update({
+  id: '/api/public/certificate',
+  path: '/api/public/certificate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sign-up': typeof SignUpRoute
+  '/application': typeof AuthenticatedApplicationRoute
+  '/approvals': typeof AuthenticatedApprovalsRoute
+  '/change-password': typeof AuthenticatedChangePasswordRoute
+  '/inventory': typeof AuthenticatedInventoryRoute
+  '/register-battery': typeof AuthenticatedRegisterBatteryRoute
+  '/relocate-battery': typeof AuthenticatedRelocateBatteryRoute
+  '/rent': typeof AuthenticatedRentRoute
+  '/return': typeof AuthenticatedReturnRoute
+  '/stations': typeof AuthenticatedStationsRoute
+  '/api/public/certificate': typeof ApiPublicCertificateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sign-up': typeof SignUpRoute
+  '/application': typeof AuthenticatedApplicationRoute
+  '/approvals': typeof AuthenticatedApprovalsRoute
+  '/change-password': typeof AuthenticatedChangePasswordRoute
+  '/inventory': typeof AuthenticatedInventoryRoute
+  '/register-battery': typeof AuthenticatedRegisterBatteryRoute
+  '/relocate-battery': typeof AuthenticatedRelocateBatteryRoute
+  '/rent': typeof AuthenticatedRentRoute
+  '/return': typeof AuthenticatedReturnRoute
+  '/stations': typeof AuthenticatedStationsRoute
+  '/api/public/certificate': typeof ApiPublicCertificateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/sign-up': typeof SignUpRoute
+  '/_authenticated/application': typeof AuthenticatedApplicationRoute
+  '/_authenticated/approvals': typeof AuthenticatedApprovalsRoute
+  '/_authenticated/change-password': typeof AuthenticatedChangePasswordRoute
+  '/_authenticated/inventory': typeof AuthenticatedInventoryRoute
+  '/_authenticated/register-battery': typeof AuthenticatedRegisterBatteryRoute
+  '/_authenticated/relocate-battery': typeof AuthenticatedRelocateBatteryRoute
+  '/_authenticated/rent': typeof AuthenticatedRentRoute
+  '/_authenticated/return': typeof AuthenticatedReturnRoute
+  '/_authenticated/stations': typeof AuthenticatedStationsRoute
+  '/api/public/certificate': typeof ApiPublicCertificateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/sign-up'
+    | '/application'
+    | '/approvals'
+    | '/change-password'
+    | '/inventory'
+    | '/register-battery'
+    | '/relocate-battery'
+    | '/rent'
+    | '/return'
+    | '/stations'
+    | '/api/public/certificate'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/sign-up'
+    | '/application'
+    | '/approvals'
+    | '/change-password'
+    | '/inventory'
+    | '/register-battery'
+    | '/relocate-battery'
+    | '/rent'
+    | '/return'
+    | '/stations'
+    | '/api/public/certificate'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/sign-up'
+    | '/_authenticated/application'
+    | '/_authenticated/approvals'
+    | '/_authenticated/change-password'
+    | '/_authenticated/inventory'
+    | '/_authenticated/register-battery'
+    | '/_authenticated/relocate-battery'
+    | '/_authenticated/rent'
+    | '/_authenticated/return'
+    | '/_authenticated/stations'
+    | '/api/public/certificate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  SignUpRoute: typeof SignUpRoute
+  ApiPublicCertificateRoute: typeof ApiPublicCertificateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +198,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up': {
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/application': {
+      id: '/_authenticated/application'
+      path: '/application'
+      fullPath: '/application'
+      preLoaderRoute: typeof AuthenticatedApplicationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/approvals': {
+      id: '/_authenticated/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof AuthenticatedApprovalsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/change-password': {
+      id: '/_authenticated/change-password'
+      path: '/change-password'
+      fullPath: '/change-password'
+      preLoaderRoute: typeof AuthenticatedChangePasswordRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inventory': {
+      id: '/_authenticated/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof AuthenticatedInventoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/register-battery': {
+      id: '/_authenticated/register-battery'
+      path: '/register-battery'
+      fullPath: '/register-battery'
+      preLoaderRoute: typeof AuthenticatedRegisterBatteryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relocate-battery': {
+      id: '/_authenticated/relocate-battery'
+      path: '/relocate-battery'
+      fullPath: '/relocate-battery'
+      preLoaderRoute: typeof AuthenticatedRelocateBatteryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rent': {
+      id: '/_authenticated/rent'
+      path: '/rent'
+      fullPath: '/rent'
+      preLoaderRoute: typeof AuthenticatedRentRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/return': {
+      id: '/_authenticated/return'
+      path: '/return'
+      fullPath: '/return'
+      preLoaderRoute: typeof AuthenticatedReturnRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/stations': {
+      id: '/_authenticated/stations'
+      path: '/stations'
+      fullPath: '/stations'
+      preLoaderRoute: typeof AuthenticatedStationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/certificate': {
+      id: '/api/public/certificate'
+      path: '/api/public/certificate'
+      fullPath: '/api/public/certificate'
+      preLoaderRoute: typeof ApiPublicCertificateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedApplicationRoute: typeof AuthenticatedApplicationRoute
+  AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRoute
+  AuthenticatedChangePasswordRoute: typeof AuthenticatedChangePasswordRoute
+  AuthenticatedInventoryRoute: typeof AuthenticatedInventoryRoute
+  AuthenticatedRegisterBatteryRoute: typeof AuthenticatedRegisterBatteryRoute
+  AuthenticatedRelocateBatteryRoute: typeof AuthenticatedRelocateBatteryRoute
+  AuthenticatedRentRoute: typeof AuthenticatedRentRoute
+  AuthenticatedReturnRoute: typeof AuthenticatedReturnRoute
+  AuthenticatedStationsRoute: typeof AuthenticatedStationsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedApplicationRoute: AuthenticatedApplicationRoute,
+  AuthenticatedApprovalsRoute: AuthenticatedApprovalsRoute,
+  AuthenticatedChangePasswordRoute: AuthenticatedChangePasswordRoute,
+  AuthenticatedInventoryRoute: AuthenticatedInventoryRoute,
+  AuthenticatedRegisterBatteryRoute: AuthenticatedRegisterBatteryRoute,
+  AuthenticatedRelocateBatteryRoute: AuthenticatedRelocateBatteryRoute,
+  AuthenticatedRentRoute: AuthenticatedRentRoute,
+  AuthenticatedReturnRoute: AuthenticatedReturnRoute,
+  AuthenticatedStationsRoute: AuthenticatedStationsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  SignUpRoute: SignUpRoute,
+  ApiPublicCertificateRoute: ApiPublicCertificateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

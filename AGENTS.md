@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep business data in the six named application tables; protected user_roles links Cloud Auth identities to User and mirrors its role to prevent client-controlled privilege escalation.
+- Enforce permissions, fixed session expiry, reset exclusion and business writes in PostgreSQL transactional functions; ordinary server functions call them as the authenticated user so RLS is retained.
+- Keep account initialization and its published initial password in server-only code; deterministic synthetic emails adapt user IDs to built-in password authentication without exposing email inputs.
+- Keep each content screen in a dedicated TanStack route and reusable views in features/battery; shared queries load a permission-scoped snapshot and mutations invalidate it.
+- Render certificates with dynamically imported pdf.js in their container's own document; private byte requests are separately authorized for preview, opening and downloading.
